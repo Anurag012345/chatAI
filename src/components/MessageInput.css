@@ -1,0 +1,116 @@
+.message-input {
+    padding: 1rem 1.5rem 1.25rem;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+}
+
+.message-input__container {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: var(--color-surface-elevated);
+    border-radius: 1.25rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.message-input__textarea {
+    flex: 1;
+    min-height: 24px;
+    max-height: 150px;
+    padding: 0.5rem;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-text);
+    resize: none;
+    outline: none;
+}
+
+.message-input__textarea::placeholder {
+    color: var(--color-text-secondary);
+}
+
+.message-input__textarea:disabled {
+    opacity: 0.6;
+}
+
+.message-input__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.message-input__send {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.message-input__send:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px -2px var(--color-primary);
+}
+
+.message-input__send:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.message-input__send:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--color-border);
+}
+
+.message-input__send svg {
+    width: 22px;
+    height: 22px;
+    margin-left: 2px;
+}
+
+.message-input__hint {
+    margin: 0.75rem 0 0;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    text-align: center;
+}
+
+.message-input__hint kbd {
+    padding: 0.125rem 0.375rem;
+    background: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.7rem;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .message-input {
+        padding: 0.75rem 1rem 1rem;
+    }
+
+    .message-input__container {
+        padding: 0.5rem 0.75rem;
+    }
+
+    .message-input__send {
+        width: 44px;
+        height: 44px;
+    }
+
+    .message-input__hint {
+        display: none;
+    }
+}
